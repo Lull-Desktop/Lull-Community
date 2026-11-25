@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "slug": "fold",
+  "tags": ["折纸", "纸艺", "无限循环", "WebGPU", "可调参数", "极简"],
+  "featured": false,
+  "addedAt": "2026-11-25",
+  "preview": "preview.webp",
+  "authorUrl": "https://github.com/akella",
+  "homepage": "https://github.com/akella/codevember-2026",
+  "note": "从 Yuri Artiukh 的 Codevember 2026 迁移；增加 Lull 场景适配、全窗口画布、相机推拉/旋转与日夜主题参数。需要 WebGPU。",
+  "meta": {
+    "renderType": "3d",
+    "renderTech": ["webgpu"],
+    "requiredFeatures": ["WebGPU"],
+    "sceneType": "abstract",
+    "visualStyle": ["minimal", "cinematic"],
+    "animationMode": "loop",
+    "recommendedUse": ["highQuality"],
+    "multiMonitorModes": ["mirror", "independent"],
+    "hardwareLevel": "accelerated",
+    "powerProfile": "quality",
+    "backgroundPolicy": "pause",
+    "supportsReducedMotion": false,
+    "networkPolicy": "none"
+  }
+}

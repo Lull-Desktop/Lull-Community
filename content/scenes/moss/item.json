@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "slug": "moss",
+  "tags": ["苔藓", "石头", "不可能图形", "WebGPU", "可调参数", "自然"],
+  "featured": false,
+  "addedAt": "2026-11-25",
+  "preview": "preview.webp",
+  "authorUrl": "https://github.com/akella",
+  "homepage": "https://github.com/akella/codevember-2026",
+  "note": "从 Yuri Artiukh 的 Codevember 2026 迁移；Oscar Reutersvärd 不可能三角形 + 程序化苔藓循环，增加 Lull 场景适配与参数。需要 WebGPU。",
+  "meta": {
+    "renderType": "3d",
+    "renderTech": ["webgpu"],
+    "requiredFeatures": ["WebGPU"],
+    "sceneType": "nature",
+    "visualStyle": ["realistic", "generative"],
+    "animationMode": "loop",
+    "recommendedUse": ["highQuality"],
+    "multiMonitorModes": ["mirror", "independent"],
+    "hardwareLevel": "accelerated",
+    "powerProfile": "quality",
+    "backgroundPolicy": "pause",
+    "supportsReducedMotion": false,
+    "networkPolicy": "none"
+  }
+}

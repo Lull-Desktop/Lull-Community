@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "schemaVersion": 1,
+      "type": "scene",
+      "id": "codevember.fold",
+      "name": "Fold",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "capabilities": [
+        "wallpaper.viewport",
+        "wallpaper.params",
+        "wallpaper.script"
+      ],
+      "entry": "scenes/fold/index.html",
+      "description": "Folding paper chains that recede into a lit vanishing point.",
+      "author": "Yuri Artiukh",
+      "theme": {
+        "background": "#333333"
+      },
+      "performance": {
+        "tier": "high",
+        "targetFps": 60
+      },
+      "compatibility": {
+        "hostApi": 1,
+        "platforms": [
+          "windows"
+        ]
+      },
+      "params": [
+        {
+          "key": "chains",
+          "type": "number",
+          "label": "链数 / Chains",
+          "default": 16,
+          "min": 1,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "key": "spread",
+          "type": "number",
+          "label": "链头错开 / Spread",
+          "default": 1.5,
+          "min": 0,
+          "max": 5,
+          "step": 0.05
+        },
+        {
+          "key": "seed",
+          "type": "number",
+          "label": "随机种子 / Seed",
+          "default": 1,
+          "min": 1,
+          "max": 100,
+          "step": 1
+        },
+        {
+          "key": "camera-dolly",
+          "type": "number",
+          "label": "相机推拉 / Dolly",
+          "default": 1.5,
+          "description": "相机距离倍数：小于 1.5 向前推近，大于 1.5 向后拉远；1.5 为默认机位。",
+          "min": 1,
+          "max": 2.5,
+          "step": 0.05
+        },
+        {
+          "key": "camera-yaw",
+          "type": "number",
+          "label": "相机水平旋转 / Yaw",
+          "default": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1
+        },
+        {
+          "key": "camera-pitch",
+          "type": "number",
+          "label": "相机俯仰 / Pitch",
+          "default": 0,
+          "min": -60,
+          "max": 60,
+          "step": 1
+        },
+        {
+          "key": "camera-roll",
+          "type": "number",
+          "label": "相机翻滚 / Roll",
+          "default": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1
+        },
+        {
+          "key": "theme",
+          "type": "enum",
+          "label": "主题样式 / Theme",
+          "default": "night",
+          "options": [
+            {
+              "value": "night",
+              "label": "夜间 / Night"
+            },
+            {
+              "value": "day",
+              "label": "日间 / Day"
+            }
+          ]
+        },
+        {
+          "key": "curve-color",
+          "type": "color",
+          "label": "曲线颜色 / Curve colour",
+          "default": "#0b0b0d"
+        }
+      ],
+      "integrity": {
+        "algorithm": "sha256",
+        "scope": "package",
+        "digest": "4f8dff523e1724b4a4bce4e4dc1fe046648eecc933519e310129c50c668884af"
+      }
+    }
+  ]
+}

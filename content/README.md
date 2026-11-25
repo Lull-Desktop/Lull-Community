@@ -100,13 +100,15 @@ pnpm new widget my-tool
 
 ## 种子内容
 
-现有五个作品用来验证整条链路：
+以下七个示例作品用来验证整条链路：
 
 | 作品 | 说明 |
 | --- | --- |
 | `scenes/mist` | 官方内容包，摘要与 Rust 侧已知值一致，同时作为算法自检基准 |
 | `scenes/aurora-veil` | 自建静态场景，演示三层模糊色带与 `clip-path` 山脊 |
 | `scenes/three-scene` | 脚本场景，演示 `wallpaper.script` + `wallpaper.params` 的参数热更（Three.js 随包分发） |
+| `scenes/fold` | Codevember 2026 的 WebGPU 折纸场景，演示全窗口画布、相机参数与日夜主题 |
+| `scenes/moss` | Codevember 2026 的 WebGPU 苔藓循环场景，演示程序化几何与实时生长参数 |
 | `widgets/minimal-clock` | 只申请 `widget.ui` 的最小权限工具 |
 | `widgets/breathing` | 4-7-8 呼吸引导，演示 `requestAnimationFrame` 驱动的状态机 |
 
