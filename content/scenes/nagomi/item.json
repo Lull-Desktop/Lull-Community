@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "slug": "nagomi",
+  "tags": ["锦鲤", "池塘", "程序化动画", "Three.js", "自然", "可调参数", "舒缓"],
+  "featured": false,
+  "addedAt": "2026-11-27",
+  "preview": "preview.webp",
+  "authorUrl": "https://github.com/msk1039",
+  "homepage": "https://github.com/msk1039/procedural-koi-threejs",
+  "note": "从 Mayank Kadam 的 procedural-koi-threejs 导出的 Lull 场景包；PolyForm Noncommercial 1.0.0；因 lull.advanced 文本参数要求 compatibility.hostApi 4。包内文本统一为 LF，摘要在本仓库按实际字节重算。",
+  "meta": {
+    "renderType": "3d",
+    "renderTech": ["webgl"],
+    "sceneType": "nature",
+    "visualStyle": ["generative"],
+    "animationMode": "realtime",
+    "recommendedUse": ["office", "laptop"],
+    "qualityProfiles": ["low", "medium", "high"],
+    "multiMonitorModes": ["mirror", "independent", "span"],
+    "hardwareLevel": "accelerated",
+    "powerProfile": "balanced",
+    "backgroundPolicy": "pause",
+    "supportsPause": true,
+    "supportsReducedMotion": true,
+    "networkPolicy": "none"
+  }
+}

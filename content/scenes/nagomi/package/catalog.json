@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "schemaVersion": 1,
+      "type": "scene",
+      "id": "community.nagomi",
+      "name": "Nagomi · 锦鲤池",
+      "version": "1.0.0",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "capabilities": [
+        "wallpaper.viewport",
+        "wallpaper.canvas",
+        "wallpaper.params",
+        "wallpaper.script",
+        "wallpaper.pointer"
+      ],
+      "entry": "scenes/nagomi/index.html",
+      "description": "程序化生成的静谧锦鲤池：锦鲤、涟漪、水流、荷叶、浮萍与蝴蝶，全部可在 Lull 中调参。",
+      "author": "Mayank Kadam <https://github.com/msk1039/procedural-koi-threejs>",
+      "theme": {
+        "background": "#09090b",
+        "accent": "#8ec9a8"
+      },
+      "params": [
+        {
+          "key": "lull.weather",
+          "type": "enum",
+          "label": "天气",
+          "description": "切换预设：会重写池底、水体与锦鲤阴影的一组取值。",
+          "default": "sunny",
+          "options": [
+            {
+              "value": "sunny",
+              "label": "晴朗"
+            },
+            {
+              "value": "deep-clear",
+              "label": "深潭清澈"
+            },
+            {
+              "value": "overcast",
+              "label": "阴天"
+            },
+            {
+              "value": "mist",
+              "label": "薄雾"
+            },
+            {
+              "value": "sunset",
+              "label": "黄昏"
+            },
+            {
+              "value": "moonlight",
+              "label": "月光"
+            },
+            {
+              "value": "rain",
+              "label": "雨天"
+            }
+          ]
+        },
+        {
+          "key": "lull.rain",
+          "type": "enum",
+          "label": "雨滴涟漪",
+          "description": "自动＝跟随天气预设（选「雨」即开）；开／关可强制覆盖。",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "跟随天气"
+            },
+            {
+              "value": "on",
+              "label": "开启"
+            },
+            {
+              "value": "off",
+              "label": "关闭"
+            }
+          ]
+        },
+        {
+          "key": "lull.frame-rate",
+          "type": "enum",
+          "label": "帧率上限",
+          "description": "绘制频率上限；模拟始终以 60Hz 步进。",
+          "default": "30",
+          "options": [
+            {
+              "value": "native",
+              "label": "原始（跟随显示器）"
+            },
+            {
+              "value": "60",
+              "label": "60 帧"
+            },
+            {
+              "value": "30",
+              "label": "30 帧（均衡）"
+            },
+            {
+              "value": "20",
+              "label": "20 帧（省电）"
+            }
+          ]
+        },
+        {
+          "key": "render.resolution",
+          "type": "number",
+          "label": "画布分辨率",
+          "description": "绘制缓冲倍率：1 最省性能、最柔和；1080p 屏幕上 4 为原生清晰度。开销按平方变化，池面布局与鱼的大小不受影响，调整即时生效。",
+          "default": 4,
+          "min": 1,
+          "max": 4,
+          "step": 0.5
+        },
+        {
+          "key": "lull.pointer-call",
+          "type": "boolean",
+          "label": "指针涟漪",
+          "description": "光标在桌面上移动时，鱼群向光标方向聚拢并激起涟漪。",
+          "default": true
+        },
+        {
+          "key": "lull.pointer-interval",
+          "type": "number",
+          "label": "指针涟漪间隔",
+          "description": "两次指针涟漪之间的最小间隔（毫秒）。",
+          "default": 900,
+          "min": 300,
+          "max": 5000,
+          "step": 50
+        },
+        {
+          "key": "lull.advanced",
+          "type": "text",
+          "label": "高级覆盖（JSON）",
+          "description": "用 JSON 覆盖其余全部设置，例如 {\"schemaVersion\":1,\"overrides\":{\"koi.initialCount\":18}}。字段清单见 docs/lull-parameters.md。",
+          "default": ""
+        },
+        {
+          "key": "koi.count",
+          "type": "number",
+          "label": "锦鲤数量",
+          "description": "大型锦鲤的条数。",
+          "default": 14,
+          "min": 1,
+          "max": 48,
+          "step": 1
+        },
+        {
+          "key": "koi.chase-speed",
+          "type": "number",
+          "label": "锦鲤追逐速度",
+          "description": "锦鲤响应涟漪、追向目标时的移动速度倍率。",
+          "default": 2.3,
+          "min": 0.5,
+          "max": 6,
+          "step": 0.05
+        },
+        {
+          "key": "koi.shadow-opacity",
+          "type": "number",
+          "label": "锦鲤阴影浓度",
+          "description": "锦鲤靠近水面时投在池底的阴影强度。",
+          "default": 0.38,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "tinyfish.schools",
+          "type": "number",
+          "label": "小鱼群数量",
+          "description": "小型鱼群（群落）的数量。",
+          "default": 3,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        },
+        {
+          "key": "water.clarity",
+          "type": "number",
+          "label": "水体清澈度",
+          "description": "0 保留水面纹理，1 让锦鲤更清晰可见。",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "water.currents",
+          "type": "boolean",
+          "label": "显示水流",
+          "description": "绘制多层水流纹理；关闭后水面更干净、开销更低。",
+          "default": true
+        },
+        {
+          "key": "water.flow-speed",
+          "type": "number",
+          "label": "水流速度",
+          "description": "大尺度背景水流的流速，0 为静止。",
+          "default": 1,
+          "min": -10,
+          "max": 10,
+          "step": 0.05
+        },
+        {
+          "key": "water.flow-opacity",
+          "type": "number",
+          "label": "水流强度",
+          "description": "大尺度背景水流的可见强度。",
+          "default": 0.99,
+          "min": 0,
+          "max": 2,
+          "step": 0.01
+        },
+        {
+          "key": "water.distortion",
+          "type": "number",
+          "label": "水面折射",
+          "description": "水面扭曲水下画面的幅度。",
+          "default": 0.015,
+          "min": 0,
+          "max": 1,
+          "step": 0.001
+        },
+        {
+          "key": "water.tint",
+          "type": "color",
+          "label": "水色",
+          "description": "叠加在水体上的颜色；原始设置中大于 1 的通道会被限制到取色器范围内。",
+          "default": "#faffff"
+        },
+        {
+          "key": "pond.shallow-color",
+          "type": "color",
+          "label": "池底浅色",
+          "description": "靠近水面处的池底颜色。",
+          "default": "#6aa98a"
+        },
+        {
+          "key": "pond.deep-color",
+          "type": "color",
+          "label": "池底深色",
+          "description": "深水区的池底颜色。",
+          "default": "#b9dcd0"
+        },
+        {
+          "key": "pond.edge-darkening",
+          "type": "number",
+          "label": "池底边缘变暗",
+          "description": "池底向边缘过渡时的压暗程度。",
+          "default": 0.57,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "lotus.leaves",
+          "type": "number",
+          "label": "荷叶数量",
+          "description": "漂浮荷叶的数量。",
+          "default": 15,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        },
+        {
+          "key": "lotus.flowers",
+          "type": "number",
+          "label": "荷花数量",
+          "description": "盛开的荷花数量，附着在可见荷叶上。",
+          "default": 4,
+          "min": 0,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "key": "duckweed.patches",
+          "type": "number",
+          "label": "浮萍团数量",
+          "description": "漂浮浮萍团的数量。",
+          "default": 8,
+          "min": 0,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "key": "duckweed.ripple-response",
+          "type": "boolean",
+          "label": "浮萍随涟漪摆动",
+          "description": "涟漪经过时，浮萍叶片会被推开并轻微旋转。",
+          "default": true
+        },
+        {
+          "key": "butterflies.count",
+          "type": "number",
+          "label": "蝴蝶数量",
+          "description": "在荷花间飞行的蝴蝶数量。",
+          "default": 4,
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        {
+          "key": "ripples.rain-rate",
+          "type": "number",
+          "label": "雨滴生成频率",
+          "description": "每秒生成多少雨滴涟漪（仅在开启雨滴时可见）。",
+          "default": 12,
+          "min": 0,
+          "max": 200,
+          "step": 1
+        },
+        {
+          "key": "ripples.touch-strength",
+          "type": "number",
+          "label": "触碰涟漪强度",
+          "description": "指针涟漪与锦鲤张口涟漪的初始强度。",
+          "default": 1,
+          "min": 0,
+          "max": 5,
+          "step": 0.01
+        }
+      ],
+      "performance": {
+        "tier": "high",
+        "targetFps": 30
+      },
+      "compatibility": {
+        "hostApi": 4,
+        "platforms": [
+          "windows"
+        ]
+      },
+      "integrity": {
+        "algorithm": "sha256",
+        "scope": "package",
+        "digest": "8662340f1e3982c10f238a624b3ff30bc6c66a7a327845a03e8aed516342c60c"
+      }
+    }
+  ]
+}
