@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "slug": "holo-fish",
+  "tags": ["全息", "斗鱼", "WebGL", "程序化动画", "可调参数", "互动", "科幻"],
+  "featured": false,
+  "addedAt": "2026-12-03",
+  "preview": "preview.webp",
+  "note": "从 Holo Fish 1.0.3 源工程导出的 Lull 场景包；CC BY 4.0。能力、性能与主题与 scene.js 内嵌的清单常量逐项一致；桥接层的 canvas 为 null（场景自建画布），所以没有申请 wallpaper.canvas。摘要在本仓库按实际字节重算。",
+  "meta": {
+    "renderType": "3d",
+    "renderTech": ["webgl"],
+    "sceneType": "nature",
+    "visualStyle": ["generative"],
+    "animationMode": "realtime",
+    "recommendedUse": ["highQuality"],
+    "qualityProfiles": ["low", "medium", "high"],
+    "multiMonitorModes": ["mirror"],
+    "hardwareLevel": "accelerated",
+    "powerProfile": "quality",
+    "backgroundPolicy": "pause",
+    "supportsReducedMotion": true,
+    "networkPolicy": "none"
+  }
+}

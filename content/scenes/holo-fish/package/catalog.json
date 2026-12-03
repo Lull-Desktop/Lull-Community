@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "schemaVersion": 1,
+      "type": "scene",
+      "id": "holo.fish",
+      "name": "Holo Fish",
+      "version": "1.0.3",
+      "license": "CC-BY-4.0",
+      "capabilities": [
+        "wallpaper.viewport",
+        "wallpaper.params",
+        "wallpaper.script",
+        "wallpaper.pointer"
+      ],
+      "entry": "scenes/holo-fish/index.html",
+      "description": "程序化全息斗鱼：虹彩鱼身、飘动鱼鳍与鼠标跟随的实时 WebGL 壁纸。",
+      "author": "Holo Fish",
+      "theme": {
+        "background": "#b9c0cc",
+        "accent": "#3c87d7"
+      },
+      "performance": {
+        "tier": "high",
+        "targetFps": 60
+      },
+      "compatibility": {
+        "hostApi": 3,
+        "platforms": [
+          "windows"
+        ]
+      },
+      "params": [
+        {
+          "key": "swim-speed",
+          "type": "number",
+          "label": "游速 / Swim speed",
+          "default": 0.55,
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.01
+        },
+        {
+          "key": "turn-rate",
+          "type": "number",
+          "label": "转向 / Turn rate",
+          "default": 0.8,
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05
+        },
+        {
+          "key": "tail-beat",
+          "type": "number",
+          "label": "摆尾频率 / Tail beat",
+          "default": 1,
+          "min": 0.2,
+          "max": 3,
+          "step": 0.05
+        },
+        {
+          "key": "fin-flow",
+          "type": "number",
+          "label": "鳍流动 / Fin flow",
+          "default": 1.55,
+          "min": 0,
+          "max": 3,
+          "step": 0.05
+        },
+        {
+          "key": "follow-mouse",
+          "type": "boolean",
+          "label": "跟随鼠标 / Follow mouse",
+          "default": true
+        },
+        {
+          "key": "follow-strength",
+          "type": "number",
+          "label": "跟随强度 / Follow strength",
+          "default": 1,
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05
+        },
+        {
+          "key": "roam-area",
+          "type": "number",
+          "label": "漫游范围 / Roam area",
+          "default": 1,
+          "min": 0.3,
+          "max": 1.2,
+          "step": 0.05
+        },
+        {
+          "key": "fish-scale",
+          "type": "number",
+          "label": "鱼体大小 / Fish scale",
+          "default": 1.8,
+          "min": 0.5,
+          "max": 2.5,
+          "step": 0.05
+        },
+        {
+          "key": "fin-opacity",
+          "type": "number",
+          "label": "鳍透明度 / Fin opacity",
+          "default": 0.86,
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "iridescence",
+          "type": "number",
+          "label": "虹彩 / Iridescence",
+          "default": 0.35,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "gloss",
+          "type": "number",
+          "label": "光泽 / Gloss",
+          "default": 1,
+          "min": 0,
+          "max": 2,
+          "step": 0.01
+        },
+        {
+          "key": "bg-center",
+          "type": "color",
+          "label": "背景中心 / Background center",
+          "default": "#d6f1ff"
+        },
+        {
+          "key": "bg-edge",
+          "type": "color",
+          "label": "背景边缘 / Background edge",
+          "default": "#3c87d7"
+        },
+        {
+          "key": "pearl",
+          "type": "color",
+          "label": "珍珠色 / Pearl",
+          "default": "#f5f2f1"
+        },
+        {
+          "key": "peach",
+          "type": "color",
+          "label": "桃色 / Peach",
+          "default": "#f2a07a"
+        },
+        {
+          "key": "bloom",
+          "type": "boolean",
+          "label": "泛光 / Bloom",
+          "default": true
+        },
+        {
+          "key": "bloom-strength",
+          "type": "number",
+          "label": "泛光强度 / Bloom strength",
+          "default": 0.22,
+          "min": 0,
+          "max": 1.5,
+          "step": 0.01
+        },
+        {
+          "key": "exposure",
+          "type": "number",
+          "label": "曝光 / Exposure",
+          "default": 1,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.01
+        },
+        {
+          "key": "camera-fov",
+          "type": "number",
+          "label": "视角 / FOV",
+          "default": 32,
+          "min": 18,
+          "max": 60,
+          "step": 1
+        },
+        {
+          "key": "camera-distance",
+          "type": "number",
+          "label": "机位距离 / Distance",
+          "default": 8.5,
+          "min": 5,
+          "max": 14,
+          "step": 0.1
+        },
+        {
+          "key": "fin-detail",
+          "type": "enum",
+          "label": "鳍细节 / Fin detail",
+          "default": "high",
+          "description": "几何细分档位；切换时会重建鱼鳍网格，应用有约 200ms 防抖。",
+          "options": [
+            {
+              "value": "high",
+              "label": "高 / High"
+            },
+            {
+              "value": "medium",
+              "label": "中 / Medium"
+            },
+            {
+              "value": "low",
+              "label": "低 / Low"
+            }
+          ]
+        },
+        {
+          "key": "render-scale",
+          "type": "number",
+          "label": "渲染比例 / Render scale",
+          "default": 1,
+          "description": "降低可提升性能；调整时重设 renderer/composer 尺寸。",
+          "min": 0.5,
+          "max": 1.5,
+          "step": 0.05
+        }
+      ],
+      "integrity": {
+        "algorithm": "sha256",
+        "scope": "package",
+        "digest": "b3eb6d152ea00a0cb9063e1457381420bee167138f477641e6e18188756fae5a"
+      }
+    }
+  ]
+}
