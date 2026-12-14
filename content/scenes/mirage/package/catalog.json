@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "schemaVersion": 1,
+      "type": "scene",
+      "id": "spite-codevember.mirage",
+      "name": "Mirage / 幻景",
+      "version": "1.1.1",
+      "description": "一张穿越霓虹隧道的全息卡片，随 Lull 音乐发光。 / A holographic card flies through a neon tunnel that reacts to Lull music.",
+      "author": "Jaume Sanchez Elias",
+      "license": "MIT",
+      "entry": "scenes/mirage/index.html",
+      "theme": {
+        "background": "#000000",
+        "accent": "#c2188f"
+      },
+      "performance": {
+        "tier": "high",
+        "targetFps": 60
+      },
+      "compatibility": {
+        "hostApi": 5,
+        "platforms": [
+          "windows"
+        ]
+      },
+      "capabilities": [
+        "wallpaper.viewport",
+        "wallpaper.params",
+        "wallpaper.script",
+        "wallpaper.audio"
+      ],
+      "audio": {
+        "sources": [
+          "music"
+        ],
+        "features": [
+          "level",
+          "bands"
+        ]
+      },
+      "params": [
+        {
+          "key": "hologram-look",
+          "label": "全息配色 / Hologram palette",
+          "type": "enum",
+          "default": "spectrum",
+          "options": [
+            {
+              "value": "spectrum",
+              "label": "光谱 / Spectrum"
+            },
+            {
+              "value": "oil",
+              "label": "油膜 / Oil slick"
+            },
+            {
+              "value": "infrared",
+              "label": "红外 / Infrared"
+            }
+          ]
+        },
+        {
+          "key": "hologram-brightness",
+          "label": "全息亮度 / Hologram brightness",
+          "type": "number",
+          "default": 0.4,
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.01
+        },
+        {
+          "key": "tunnel-speed",
+          "label": "隧道速度 / Tunnel speed (m/s)",
+          "type": "number",
+          "default": 14,
+          "min": 0,
+          "max": 40,
+          "step": 0.1
+        },
+        {
+          "key": "card-auto-change",
+          "label": "自动换卡 / Auto-change card",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "motion-blur",
+          "label": "动态模糊 / Motion blur",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "audio-sensitivity",
+          "label": "音频响应强度 / Audio sensitivity",
+          "description": "0 关闭音乐视觉效果。 / Set to 0 to turn off music visuals.",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 2,
+          "step": 0.05
+        },
+        {
+          "key": "kick-intensity",
+          "label": "鼓点冲击强度 / Kick intensity",
+          "description": "调节管壁扫光和发光格块。0 关闭鼓点扫光，保留响度和高频效果。 / Controls traveling kick rings and wall panels. At 0, loudness and treble effects still play.",
+          "type": "number",
+          "default": 1.25,
+          "min": 0,
+          "max": 2,
+          "step": 0.05
+        }
+      ],
+      "integrity": {
+        "algorithm": "sha256",
+        "scope": "package",
+        "digest": "a6421180dedfa48f63774a0c4ddd282537e8f8ab87703bbd97f8358f98e18a5a"
+      }
+    }
+  ]
+}
