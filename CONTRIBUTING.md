@@ -150,7 +150,7 @@ content/scenes/aurora-night/
 ### 5. 本地自检
 
 ```bash
-pnpm content:hash     # 重算摘要并写回（scene 写清单，widget 写 .lull-integrity.json）
+pnpm content:hash     # 把 content/ 下的 UTF-8 文本换行统一为 LF，再重算并写回摘要
 pnpm content:check    # 校验清单、路径、体积、摘要
 pnpm content:pack     # 产物在 artifacts/，拖进 Lull 真装一次
 ```

@@ -3,7 +3,7 @@
  * 社区内容校验。
  *
  *   node scripts/validate-content.mjs          # 只校验（PR / 部署前）
- *   node scripts/validate-content.mjs --fix    # 重算并写回摘要（= pnpm content:hash）
+ *   node scripts/validate-content.mjs --fix    # 统一内容文本换行为 LF，再重算摘要
  *
  * 校验标准一律来自 Lull 主仓库，本仓库不自创格式：
  * - Scene / Catalog：直接用 `schemas/scene.schema.json`、`schemas/catalog.schema.json`
@@ -26,6 +26,7 @@ import {
   sceneDigest,
   widgetDigest,
 } from "./lib/digest.mjs";
+import { normalizeContentLineEndings } from "./lib/line-endings.mjs";
 import { checkRegistry, readRegistry } from "./lib/registry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -485,7 +486,7 @@ function checkBudget(files, where, report) {
  * - `require`（默认）：缺摘要或不符都报错，PR 投稿与部署都走这条；
  * - `skip`：缺摘要、摘要不符只当作「待重算」，不报错，仍返回实算值——
  *   免 fork 投稿的作者不该被迫跑 `content:hash`，摘要在导入时由 CI 重算；
- * - `write`：等同 `--fix`，把实算值写回清单/锁文件。
+ * - `write`：把实算值写回清单/锁文件。命令行 `--fix` 会先将内容文本转换为 LF。
  *
  * @param {{ root?: string, fix?: boolean, verifyDigest?: boolean,
  *   digestPolicy?: "require" | "skip" | "write" }} [options]
@@ -737,7 +738,11 @@ const isMain =
 
 if (isMain) {
   const fix = process.argv.includes("--fix");
+  const normalized = fix && existsSync(CONTENT_DIR) ? normalizeContentLineEndings(CONTENT_DIR) : [];
   const result = loadContent({ fix });
+  result.problems.unshift(
+    ...normalized.map((name) => ({ level: "fixed", where: `content/${name}`, message: "换行符 → LF" })),
+  );
   printReport(result);
   if (result.errors > 0) {
     console.error("\n校验未通过：修掉错误再提交。");
