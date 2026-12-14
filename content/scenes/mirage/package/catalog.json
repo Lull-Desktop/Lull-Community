@@ -6,7 +6,7 @@
       "type": "scene",
       "id": "spite-codevember.mirage",
       "name": "Mirage / 幻景",
-      "version": "1.1.1",
+      "version": "1.2.3",
       "description": "一张穿越霓虹隧道的全息卡片，随 Lull 音乐发光。 / A holographic card flies through a neon tunnel that reacts to Lull music.",
       "author": "Jaume Sanchez Elias",
       "license": "MIT",
@@ -105,7 +105,7 @@
       "integrity": {
         "algorithm": "sha256",
         "scope": "package",
-        "digest": "7b837dcba99d2b3c41ac8564da9d5b87385a55e0b2ec545909397ec5d44c4d68"
+        "digest": "297149d39da5b6a211adba818f19cc3d1623d1e45b3c9002b2814376687539b5"
       }
     }
   ]
