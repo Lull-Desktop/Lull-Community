@@ -1,5 +1,8 @@
-# 统一换行符，避免 Windows 检出后 CRLF 混进内容包（摘要按字节算，换行变了摘要就变）
+# 普通仓库文件统一使用 LF。
 * text=auto eol=lf
+
+# 内容包按原始字节计算摘要，提交和检出时都保留原有换行。
+content/*/*/package/** -text !eol
 
 # 二进制素材不参与换行转换
 *.webp binary
