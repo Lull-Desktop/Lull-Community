@@ -28,18 +28,8 @@
       "capabilities": [
         "wallpaper.viewport",
         "wallpaper.params",
-        "wallpaper.script",
-        "wallpaper.audio"
+        "wallpaper.script"
       ],
-      "audio": {
-        "sources": [
-          "music"
-        ],
-        "features": [
-          "level",
-          "bands"
-        ]
-      },
       "params": [
         {
           "key": "hologram-look",

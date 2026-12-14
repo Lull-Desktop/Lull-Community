@@ -4,7 +4,7 @@
     {
       "schemaVersion": 1,
       "type": "scene",
-      "id": "holo.fish",
+      "id": "holo-fish",
       "name": "Holo Fish",
       "version": "1.0.3",
       "license": "CC-BY-4.0",
@@ -229,7 +229,7 @@
       "integrity": {
         "algorithm": "sha256",
         "scope": "package",
-        "digest": "b3eb6d152ea00a0cb9063e1457381420bee167138f477641e6e18188756fae5a"
+        "digest": "58bac1b6b23f6d5de91a4d16b8bbd6010e5ecfae4800c6a36455108149b0fe5d"
       }
     }
   ]
