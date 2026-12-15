@@ -1,7 +1,7 @@
 /**
  * 能力说明文案。
  *
- * 词汇与分级来自 Lull 主仓库 `docs/widget-sdk.md` 与 `docs/content-format.md`：
+ * 词汇与分级参考 Lull 主仓库 `docs/scene-sdk.md`、`docs/widget-sdk.md` 与 `docs/content-format.md`：
  * 「硬约束」是宿主真正能拦住的（CSP、KV、窗口命令），「软约束」只是产品策略，
  * 页面上必须区分，不能让用户以为撤销软约束就等于沙箱隔离。
  */
@@ -36,6 +36,12 @@ export const SCENE_CAPABILITIES: Record<string, CapabilityInfo> = {
     label: "鼠标位置",
     detail: "接收桌面上的鼠标位置与移动状态，不读取点击或按键",
     level: "基础",
+  },
+  "audio": {
+    label: "音频谱交互",
+    detail:
+      "壁纸会感应 Lull 音频的响度和频段变化，实时改变光效或动画。需要场景脚本和宿主 API 5 或更高版本。",
+    level: "硬约束",
   },
   "script": {
     label: "执行脚本",
@@ -85,17 +91,14 @@ export const WIDGET_CAPABILITIES: Record<string, CapabilityInfo> = {
 };
 
 /**
- * 清单里的能力名带命名空间（`wallpaper.viewport`、`widget.ui`），
- * 文案表里的场景键省略了前缀。两边都要能查到，否则详情页会把
- * 合法能力当成「未知能力」误报。
+ * 场景能力支持完整名称和简写。组件能力按完整名称查询，
+ * 让 `wallpaper.audio` 和 `widget.audio` 各自使用对应的说明。
  */
 export function capabilityInfo(capability: string): CapabilityInfo {
-  const bare = capability.replace(/^(?:wallpaper|widget)\./, "");
+  const sceneCapability = capability.replace(/^wallpaper\./, "");
   return (
-    SCENE_CAPABILITIES[capability] ??
-    SCENE_CAPABILITIES[bare] ??
     WIDGET_CAPABILITIES[capability] ??
-    WIDGET_CAPABILITIES[bare] ?? {
+    SCENE_CAPABILITIES[sceneCapability] ?? {
       label: capability,
       detail: "未知能力：Lull 的白名单里没有它，安装时会被拒绝。",
       level: "硬约束",
