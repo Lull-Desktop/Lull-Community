@@ -7,7 +7,7 @@
       "id": "spite-codevember.mirage",
       "name": "Mirage / 幻景",
       "version": "1.2.3",
-      "description": "一张穿越霓虹隧道的全息卡片，随 Lull 音乐发光。 / A holographic card flies through a neon tunnel that reacts to Lull music.",
+      "description": "一张穿越霓虹隧道的全息卡片。Lull 播放音乐时，鼓点驱动隧道扫光，高频点亮卡面。 / Lull music sends kick rings down the neon tunnel and lights up the holographic card.",
       "author": "Jaume Sanchez Elias",
       "license": "MIT",
       "entry": "scenes/mirage/index.html",
@@ -16,8 +16,8 @@
         "accent": "#c2188f"
       },
       "performance": {
-        "tier": "high",
-        "targetFps": 60
+        "tier": "medium",
+        "targetFps": 30
       },
       "compatibility": {
         "hostApi": 5,
@@ -28,9 +28,71 @@
       "capabilities": [
         "wallpaper.viewport",
         "wallpaper.params",
-        "wallpaper.script"
+        "wallpaper.script",
+        "wallpaper.audio"
       ],
+      "audio": {
+        "sources": [
+          "music"
+        ],
+        "features": [
+          "level",
+          "bands"
+        ]
+      },
       "params": [
+        {
+          "key": "render-quality",
+          "label": "渲染质量 / Render quality",
+          "description": "调整内部渲染分辨率和全息细节，可即时切换。 / Adjusts internal render resolution and hologram detail. Changes apply live.",
+          "type": "enum",
+          "default": "medium",
+          "options": [
+            {
+              "value": "high",
+              "label": "高 / High"
+            },
+            {
+              "value": "medium",
+              "label": "中 / Medium"
+            },
+            {
+              "value": "low",
+              "label": "低 / Low"
+            }
+          ]
+        },
+        {
+          "key": "frame-rate",
+          "label": "帧率 / Frame rate",
+          "description": "跟随显示器刷新率，或选择帧率上限以减少 GPU 绘制。 / Follow the display refresh rate or cap rendering to reduce GPU work.",
+          "type": "enum",
+          "default": "30",
+          "options": [
+            {
+              "value": "display",
+              "label": "跟随显示器（不额外限帧） / Display refresh rate"
+            },
+            {
+              "value": "60",
+              "label": "60 FPS"
+            },
+            {
+              "value": "30",
+              "label": "30 FPS"
+            }
+          ]
+        },
+        {
+          "key": "render-dpi",
+          "label": "画布渲染 DPI (%) / Canvas render DPI (%)",
+          "description": "100% 使用当前画质档位的渲染分辨率。降低后减少 GPU 绘制像素，壁纸仍铺满屏幕。 / At 100%, use the selected quality's render resolution. Lower values draw fewer pixels at the same display size.",
+          "type": "number",
+          "default": 100,
+          "min": 25,
+          "max": 100,
+          "step": 5
+        },
         {
           "key": "hologram-look",
           "label": "全息配色 / Hologram palette",
@@ -76,19 +138,23 @@
           "default": true
         },
         {
-          "key": "motion-blur",
-          "label": "动态模糊 / Motion blur",
-          "type": "boolean",
-          "default": true
-        },
-        {
           "key": "audio-sensitivity",
           "label": "音频响应强度 / Audio sensitivity",
-          "description": "0 关闭音乐视觉效果。 / Set to 0 to turn off music visuals.",
+          "description": "调节管壁亮度、卡面闪光和整体音乐响应。0 关闭音乐视觉效果。 / Controls overall music response, including wall brightness and foil glints. Set to 0 to turn off music visuals.",
+          "type": "number",
+          "default": 1.5,
+          "min": 0,
+          "max": 6,
+          "step": 0.05
+        },
+        {
+          "key": "kick-sensitivity",
+          "label": "卡点灵敏度 / Kick sensitivity",
+          "description": "提高灵敏度可触发更多较弱的低频冲击，降低后只响应更突出的卡点。 / Higher values pick up more subtle bass attacks. Lower values focus on stronger accents.",
           "type": "number",
           "default": 1,
-          "min": 0,
-          "max": 2,
+          "min": 0.5,
+          "max": 3,
           "step": 0.05
         },
         {
@@ -96,9 +162,9 @@
           "label": "鼓点冲击强度 / Kick intensity",
           "description": "调节管壁扫光和发光格块。0 关闭鼓点扫光，保留响度和高频效果。 / Controls traveling kick rings and wall panels. At 0, loudness and treble effects still play.",
           "type": "number",
-          "default": 1.25,
+          "default": 2,
           "min": 0,
-          "max": 2,
+          "max": 8,
           "step": 0.05
         }
       ],

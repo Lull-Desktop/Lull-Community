@@ -5,7 +5,7 @@
   "featured": false,
   "addedAt": "2026-12-14",
   "preview": "preview.webp",
-  "note": "Mirage 1.1.1 场景包，MIT 许可，来自 Jaume Sanchez Elias 的 Codevember 2026 作品。宿主 API 5；上游包内声明了音频能力，但仓库 schema 未收录 wallpaper.audio，已按 schema 移除该能力与 audio 块。摘要按包内实际字节计算。",
+  "note": "Mirage 1.2.3 场景包，MIT 许可，来自 Jaume Sanchez Elias 的 Codevember 2026 作品。需要宿主 API 5，通过 wallpaper.audio 接收 Lull 音乐的响度和频段数据。",
   "meta": {
     "renderType": "3d",
     "renderTech": ["webgl"],

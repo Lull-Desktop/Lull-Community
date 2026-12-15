@@ -101,10 +101,12 @@ content/scenes/aurora-night/
 ```
 
 - `id` 建议 `作者.场景`，全局唯一，发布后不要改名（改名等于新作品）。
-- `capabilities` 至少一项，只能从 `wallpaper.viewport / canvas / sync / params / script` 里选。
+- `capabilities` 至少一项，取值见 [场景清单 schema](schemas/scene.schema.json)。
 - 静态包**只允许 HTML 与 CSS**。要有 JavaScript 就申请 `wallpaper.script`，
   并通过 `@lull/scene-sdk` 读参数与视口，不要碰宿主 DOM。
 - 声明 `params` 必须同时申请 `wallpaper.params`，且 `params` / `sync` 只能用于脚本场景。
+- `wallpaper.audio` 需要同时声明 `wallpaper.script` 和 `compatibility.hostApi >= 5`。
+  可用 `audio.sources` 和 `audio.features` 指定所需的信号，例如 `["music"]` 和 `["level", "bands"]`。省略时使用宿主默认值。
 
 **桌面组件**（`package/widget.json`，`schemaVersion: 2`）：
 

@@ -32,16 +32,10 @@ import { checkRegistry, readRegistry } from "./lib/registry.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_DIR = join(ROOT, "content");
 const SCHEMA_DIR = join(ROOT, "schemas");
+const sceneSchema = readJson(join(SCHEMA_DIR, "scene.schema.json"));
 
-/** 场景能力白名单，对应上游 `content/schema/scene.schema.json` 的 enum。 */
-export const SCENE_CAPABILITIES = [
-  "wallpaper.viewport",
-  "wallpaper.canvas",
-  "wallpaper.sync",
-  "wallpaper.params",
-  "wallpaper.script",
-  "wallpaper.pointer",
-];
+/** 场景能力白名单，直接读取同步自上游的 schema。 */
+export const SCENE_CAPABILITIES = [...sceneSchema.properties.capabilities.items.enum];
 
 /** Widget 能力白名单，对应上游 `PLUGIN_CAPABILITIES`。 */
 export const WIDGET_CAPABILITIES = [
@@ -141,7 +135,6 @@ function ajvProblemList(validate, data) {
 
 function loadValidators() {
   const ajv = new Ajv2020({ allErrors: true, strict: false, allowUnionTypes: true });
-  const sceneSchema = readJson(join(SCHEMA_DIR, "scene.schema.json"));
   const catalogSchema = readJson(join(SCHEMA_DIR, "catalog.schema.json"));
   const itemSchema = readJson(join(SCHEMA_DIR, "community-item.schema.json"));
 
@@ -188,6 +181,7 @@ function checkScene(bundle, validators, report) {
   }
 
   const scene = catalog.scenes[0];
+  const hostApi = scene.compatibility?.hostApi ?? 0;
 
   // 语义检查：schema 表达不了的联动关系
   if (scene.params !== undefined && !scene.capabilities.includes("wallpaper.params")) {
@@ -196,23 +190,35 @@ function checkScene(bundle, validators, report) {
   if (
     (scene.capabilities.includes("wallpaper.params") ||
       scene.capabilities.includes("wallpaper.sync") ||
-      scene.capabilities.includes("wallpaper.pointer")) &&
+      scene.capabilities.includes("wallpaper.pointer") ||
+      scene.capabilities.includes("wallpaper.audio") ||
+      scene.capabilities.includes("wallpaper.environment")) &&
     !scene.capabilities.includes("wallpaper.script")
   ) {
     report.error(
       at,
-      "wallpaper.params / wallpaper.sync / wallpaper.pointer 只能用于脚本场景，必须同时申请 wallpaper.script",
+      "wallpaper.params / wallpaper.sync / wallpaper.pointer / wallpaper.audio / wallpaper.environment 只能用于脚本场景，必须同时申请 wallpaper.script",
     );
   }
 
-  if (scene.capabilities.includes("wallpaper.pointer") && (scene.compatibility?.hostApi ?? 0) < 3) {
+  if (scene.capabilities.includes("wallpaper.pointer") && hostApi < 3) {
     report.error(at, "wallpaper.pointer 需要 compatibility.hostApi >= 3");
   }
 
-  if (scene.game && (!scene.capabilities.includes("wallpaper.script") || (scene.compatibility?.hostApi ?? 0) < 2)) {
+  if (scene.audio !== undefined && !scene.capabilities.includes("wallpaper.audio")) {
+    report.error(at, "声明 audio 时必须同时声明 wallpaper.audio");
+  }
+  if (scene.capabilities.includes("wallpaper.audio") && hostApi < 5) {
+    report.error(at, "wallpaper.audio 需要 compatibility.hostApi >= 5");
+  }
+  if (scene.capabilities.includes("wallpaper.environment") && hostApi < 6) {
+    report.error(at, "wallpaper.environment 需要 compatibility.hostApi >= 6");
+  }
+
+  if (scene.game && (!scene.capabilities.includes("wallpaper.script") || hostApi < 2)) {
     report.error(at, "game 绑定需要 wallpaper.script 与 compatibility.hostApi >= 2");
   }
-  if (scene.params?.some((param) => param.type === "text") && (scene.compatibility?.hostApi ?? 0) < 4) {
+  if (scene.params?.some((param) => param.type === "text") && hostApi < 4) {
     report.error(at, "text 参数需要 compatibility.hostApi >= 4");
   }
 
